@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Angeethi — Charcoal kitchen, Lahore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5f1;--surface:#e4ebe5;--ink:#10201b;--muted:#4b5f57;--accent:#0f4a3d;--hot:#b3261e;--on-accent:#f2f5f1;--line:#c5d1c9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1714;--surface:#14251f;--ink:#eaf1ec;--muted:#9db3a9;--accent:#e9a93b;--hot:#ff7a6b;--on-accent:#0c1714;--line:#27403a}}
+:root[data-theme="dark"]{--bg:#0c1714;--surface:#14251f;--ink:#eaf1ec;--muted:#9db3a9;--accent:#e9a93b;--hot:#ff7a6b;--on-accent:#0c1714;--line:#27403a}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.65 'Lora',Georgia,serif}
+h1,h2,h3,.brand,button,.tab{font-family:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:14px 5vw}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.brand{font-weight:800;font-size:1.4rem;text-decoration:none;letter-spacing:-.02em}
+nav{display:flex;gap:22px;font-size:.95rem}
+nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:14px 28px;font-weight:700;font-size:1rem;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.12)}
+.hero{padding:9vh 5vw 8vh;max-width:1200px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(2.8rem,9vw,7.5rem);line-height:.95;letter-spacing:-.045em;margin:0 0 28px;max-width:12ch}
+.hero p{max-width:46ch;color:var(--muted);font-size:1.15rem;margin:0 0 32px}
+.hero .row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ember{display:inline-block;color:var(--hot)}
+.strip{background:var(--accent);color:var(--on-accent);padding:18px 5vw;display:flex;gap:6vw;flex-wrap:wrap;font-weight:500}
+section{padding:11vh 5vw;max-width:1200px;margin:0 auto}
+h2{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.035em;line-height:1.05;margin:0 0 20px}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}
+.story p{margin:0 0 18px;max-width:58ch}
+.menu-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0}
+.tab{background:transparent;border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 20px;font-weight:700;cursor:pointer;font-size:.95rem}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dish{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.dish h3{margin:0;font-size:1.25rem;letter-spacing:-.01em}
+.dish .price{font-family:'Bricolage Grotesque',sans-serif;font-weight:700}
+.dish p{grid-column:1;margin:0;color:var(--muted);font-size:.98rem}
+.tag{color:var(--hot);font-weight:700;font-size:.85rem;margin-left:10px}
+.wrap{background:var(--surface);max-width:none}
+.wrap>div{max-width:1200px;margin:0 auto}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:6vw}
+table{border-collapse:collapse;width:100%}
+td{padding:10px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:500}
+label{display:block;font:700 .9rem 'Bricolage Grotesque',sans-serif;margin:16px 0 6px}
+input,select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#ok{display:none;margin-top:18px;padding:16px;border-left:5px solid var(--accent);background:var(--bg)}
+#err{color:var(--hot);margin-top:12px;min-height:1.4em;font-size:.95rem}
+footer{padding:40px 5vw;text-align:center;color:var(--muted);font-size:.9rem}
+@media(max-width:760px){.story,.visit,.two{grid-template-columns:1fr}nav{display:none}}
+@media(prefers-reduced-motion:no-preference){.ember{animation:glow 2.4s ease-in-out infinite alternate}@keyframes glow{to{opacity:.55}}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#top">Angeethi</a>
+  <nav><a href="#story">Our story</a><a href="#menu">Menu</a><a href="#visit">Visit</a></nav>
+  <a class="btn" href="#visit">Book a table</a>
+</header>
+
+<main id="top">
+<div class="hero">
+  <h1>Slow fire. <span class="ember">Fast friends.</span></h1>
+  <p>A charcoal kitchen on Gulberg’s Main Boulevard. Everything is cooked over coal, from the seekh to the sheermal, and nihari simmers from midnight until you arrive.</p>
+  <div class="row"><a class="btn" href="#visit">Reserve a table</a><a href="#menu">See the menu</a></div>
+</div>
+<div class="strip"><span>Open daily, 12 pm to 12 am</span><span>Family seating and rooftop</span><span>Halal, always</span></div>
+
+<section id="story">
+  <div class="story">
+    <h2>Cooked on an angeethi, the way it was at home.</h2>
+    <div>
+      <p>The angeethi is the old coal brazier that sat in every Lahori courtyard in winter. We kept the fire and built a kitchen around it.</p>
+      <p>Our spice blends are ground in-house every morning. Our lamb comes from one farm in Sheikhupura, and our bread is slapped onto the tandoor wall the moment you order it.</p>
+      <p>No shortcuts, and no reheating. When the nihari is finished for the day, it is finished.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><section id="menu">
+  <h2>The menu</h2>
+  <div class="menu-tabs" role="tablist" aria-label="Menu categories"></div>
+  <div id="dishes" role="tabpanel"></div>
+</section></div>
+
+<section id="visit">
+  <div class="visit">
+    <div>
+      <h2>Visit us</h2>
+      <p>42 Main Boulevard, Gulberg III, Lahore<br>+92 42 1234 5678</p>
+      <table>
+        <tr><td>Monday to Thursday</td><td>12 pm to 11 pm</td></tr>
+        <tr><td>Friday and Saturday</td><td>12 pm to 12 am</td></tr>
+        <tr><td>Sunday</td><td>11 am to 11 pm</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>Book a table</h2>
+      <div id="f">
+        <label for="n">Name</label><input id="n" autocomplete="name">
+        <div class="two">
+          <div><label for="d">Date</label><input id="d" type="date"></div>
+          <div><label for="t">Time</label><select id="t"><option>1:00 pm</option><option>2:00 pm</option><option>7:00 pm</option><option selected>8:00 pm</option><option>9:00 pm</option><option>10:00 pm</option></select></div>
+        </div>
+        <label for="g">Guests</label><select id="g"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option><option>10</option></select>
+        <p id="err" role="alert"></p>
+        <button class="btn" id="go" type="button">Request booking</button>
+        <div id="ok" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>© 2026 Angeethi. A sample site design.</footer>
+
+<script>
+var MENU={
+"Starters":[["Seekh kebab","Hand-minced beef, green chilli, coal-grilled. Two skewers.","Rs 1,150"],["Dahi bhalla","Soft lentil dumplings, whipped yogurt, tamarind.","Rs 650"],["Chapli kebab","Peshawari-style, crisp edges, pomegranate seed.","Rs 950"]],
+"Mains":[["Beef nihari","Slow-cooked 12 hours with bone marrow. Served until it runs out.","Rs 1,850","Daily till sold out"],["Mutton karahi","Tomato, ginger, green chilli. Cooked to order in a wok.","Rs 3,200"],["Chicken tikka","Overnight marinade, charcoal finish. Half bird.","Rs 1,450"],["Daal makhni","Black lentils simmered overnight with butter.","Rs 900"]],
+"Breads":[["Tandoori naan","Slapped on the wall to order.","Rs 90"],["Sheermal","Saffron and milk, lightly sweet.","Rs 160"],["Roghni naan","Sesame, brushed with ghee.","Rs 140"]],
+"Sweets":[["Gajar halwa","Slow-reduced carrots, khoya, pistachio.","Rs 750"],["Kulfi falooda","Pistachio kulfi on rose vermicelli.","Rs 700"]]};
+var tabs=document.querySelector('.menu-tabs'),box=document.getElementById('dishes');
+function show(c){
+  [].forEach.call(tabs.children,function(b){b.setAttribute('aria-selected',b.textContent===c)});
+  box.innerHTML=MENU[c].map(function(d){return '<div class="dish"><h3>'+d[0]+(d[3]?'<span class="tag">'+d[3]+'</span>':'')+'</h3><span class="price">'+d[2]+'</span><p>'+d[1]+'</p></div>'}).join('');
+}
+Object.keys(MENU).forEach(function(c){var b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.textContent=c;b.onclick=function(){show(c)};tabs.appendChild(b)});
+show('Starters');
+var d=document.getElementById('d');var today=new Date().toISOString().slice(0,10);d.min=today;d.value=today;
+document.getElementById('go').onclick=function(){
+  var n=document.getElementById('n').value.trim(),err=document.getElementById('err'),ok=document.getElementById('ok');
+  ok.style.display='none';
+  if(!n){err.textContent='Enter your name so we can hold the table.';return}
+  if(!d.value||d.value<today){err.textContent='Choose today or a later date.';return}
+  err.textContent='';
+  ok.textContent='Request sent, '+n+'. Table for '+document.getElementById('g').value+' on '+d.value+' at '+document.getElementById('t').value+'. We will confirm by phone within the hour.';
+  ok.style.display='block';
+};
+</script>
+</body>
+</html>
